@@ -669,6 +669,18 @@
 		)
 		(uuid "ac9667d7-cd1e-4c91-8948-647041f3fcde")
 	)
+	(text "ToDo:\n - change USB ESD diodes for PRTR5V0U2X (C12333)"
+		(exclude_from_sim no)
+		(at 43.942 108.966 0)
+		(effects
+			(font
+				(size 3 3)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b4804dba-d541-4382-8b68-57b9047f9b8b")
+	)
 	(junction
 		(at 130.81 182.88)
 		(diameter 0)
