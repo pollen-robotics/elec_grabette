@@ -6027,6 +6027,17 @@
 		)
 		(uuid "5471178e-bf63-40a0-a142-b7f386401d8f")
 	)
+	(text "Plug: SHR-02V-S-B\nPre-crimped Wire: SH3-SH3-28300"
+		(exclude_from_sim no)
+		(at 349.504 221.488 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8d1610a6-8476-4c34-a8c2-d952294cca64")
+	)
 	(text "Synchro caméras (CAM_SYNC) :\n- R101/R102 : relier CAM_IO1 (pin 18) si le module y sort la synchro\n- J27 : fil depuis les pads XVS/XTR des modules officiels\n- R103 (feuille CM4 GPIO) : déclenchement par GPIO13 (PWM1)\n  /!\\ XVS/XTR souvent en 1V8 : adapter le niveau si le CM4 pilote"
 		(exclude_from_sim no)
 		(at 312.42 184.15 0)

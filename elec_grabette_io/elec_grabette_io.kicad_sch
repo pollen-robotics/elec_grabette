@@ -615,8 +615,8 @@
 		)
 	)
 	(rectangle
-		(start 119.634 78.486)
-		(end 132.334 83.566)
+		(start 119.634 77.216)
+		(end 132.334 82.296)
 		(stroke
 			(width 0)
 			(type default)
@@ -650,7 +650,7 @@
 	)
 	(text "Cameras"
 		(exclude_from_sim no)
-		(at 125.73 81.28 0)
+		(at 125.73 80.01 0)
 		(effects
 			(font
 				(size 1.27 1.27)

@@ -1,0 +1,10 @@
+[Unit]
+Description=Grabette IO power management (BQ25792 init + SW1 power button)
+After=multi-user.target
+
+[Service]
+ExecStart=/usr/local/bin/grabette_power.py daemon
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

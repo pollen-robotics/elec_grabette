@@ -1,0 +1,8 @@
+#!/bin/sh
+# systemd-shutdown hook: called with $1 = halt|poweroff|reboot|kexec, after
+# filesystems are unmounted/read-only. On poweroff, ask the BQ25792 to open the
+# ship FET 10 s later (SFET_PRESENT=1, SDRV_CTRL=ship, SDRV_DLY=10 s).
+# Wake-up: SW1 (QON) or plugging a USB adapter.
+[ "$1" = "poweroff" ] || exit 0
+/usr/sbin/i2cset -y 1 0x6b 0x14 $(( $(/usr/sbin/i2cget -y 1 0x6b 0x14) | 0x80 )) && \
+/usr/sbin/i2cset -y 1 0x6b 0x11 $(( ($(/usr/sbin/i2cget -y 1 0x6b 0x11) & 0xF8) | 0x04 ))

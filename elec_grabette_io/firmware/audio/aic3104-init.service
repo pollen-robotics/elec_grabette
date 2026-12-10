@@ -1,0 +1,11 @@
+[Unit]
+Description=TLV320AIC3104 PLL init (12 MHz MCLK -> 48 kHz)
+After=sound.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/aic3104-init.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
