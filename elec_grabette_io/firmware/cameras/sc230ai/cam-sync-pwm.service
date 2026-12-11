@@ -1,0 +1,12 @@
+[Unit]
+Description=SC230AI camera trigger (GPIO13 PWM, 25 Hz)
+After=sysinit.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/cam-sync-pwm.sh 25 100
+ExecStop=/usr/local/bin/cam-sync-pwm.sh off
+
+[Install]
+WantedBy=multi-user.target

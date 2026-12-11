@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// SmartSens SC230AI (D-Robotics RDK stereo module, one sensor per connector).
+// CAM1 (default):  dtoverlay=sc230ai,addr=0x32
+// CAM0:            dtoverlay=sc230ai,cam0,addr=0x30
+// Hardware sync:   sync-slave = trigger on EFSYNC (FPC pin 18), driven by
+//                   GPIO13 PWM through R101/R102 (see cam-sync-pwm.sh).
+//                   sync-master is untested (the module does not route FSYNC out).
+/dts-v1/;
+/plugin/;
+
+/{
+	compatible = "brcm,bcm2835";
+
+	fragment@0 {
+		target = <&i2c0if>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	clk_frag: fragment@1 {
+		target = <&cam1_clk>;
+		__overlay__ {
+			status = "okay";
+			clock-frequency = <24000000>;
+		};
+	};
+
+	fragment@2 {
+		target = <&i2c0mux>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	i2c_frag: fragment@100 {
+		target = <&i2c_csi_dsi>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+
+			cam_node: sc230ai@32 {
+				compatible = "smartsens,sc230ai";
+				reg = <0x32>;
+				status = "okay";
+
+				clocks = <&cam1_clk>;
+				avdd-supply = <&cam1_reg>;
+				dovdd-supply = <&cam_dummy_reg>;
+				dvdd-supply = <&cam_dummy_reg>;
+				smartsens,sync-mode = <0>;
+
+				rotation = <0>;
+				orientation = <2>;
+
+				port {
+					cam_endpoint: endpoint {
+						remote-endpoint = <&csi_ep>;
+						clock-lanes = <0>;
+						data-lanes = <1 2>;
+						link-frequencies =
+							/bits/ 64 <165000000>;
+					};
+				};
+			};
+		};
+	};
+
+	csi_frag: fragment@101 {
+		target = <&csi1>;
+		__overlay__ {
+			status = "okay";
+
+			port {
+				csi_ep: endpoint {
+					remote-endpoint = <&cam_endpoint>;
+					clock-lanes = <0>;
+					data-lanes = <1 2>;
+				};
+			};
+		};
+	};
+
+	__overrides__ {
+		rotation = <&cam_node>,"rotation:0";
+		orientation = <&cam_node>,"orientation:0";
+		addr = <&cam_node>,"reg:0";
+		sync-master = <&cam_node>,"smartsens,sync-mode:0=1";
+		sync-slave = <&cam_node>,"smartsens,sync-mode:0=2";
+		cam0 = <&i2c_frag>, "target:0=",<&i2c_csi_dsi0>,
+		       <&csi_frag>, "target:0=",<&csi0>,
+		       <&clk_frag>, "target:0=",<&cam0_clk>,
+		       <&cam_node>, "clocks:0=",<&cam0_clk>,
+		       <&cam_node>, "avdd-supply:0=",<&cam0_reg>;
+	};
+};

@@ -60,6 +60,12 @@ python3 firmware/cameras/sync_check.py       # CSI frame offset with/without sof
 - The H.264 encoder sustains only **one** 1080p30 stream: record both CSI cameras in MJPEG at 1080p30, or in H.264 at 720p30.
 - **Stereo sync**: software sync works (`rpicam-vid --sync server` / `--sync client`): ~20 µs between frames (vs. a random offset that drifts without it). Hardware sync is not available with Camera Module 3 (no trigger mode in the imx708 driver); `Cam_sync` (J27/J28, R101/R102, GPIO13 via U21) is for sensors with an external trigger input.
 
+#### D-Robotics RDK stereo camera module (2× SC230AI)
+Validated on grabetteio2 with an out-of-tree driver and a libcamera helper, see [`firmware/cameras/sc230ai/README.md`](firmware/cameras/sc230ai/README.md) (`install.sh`, then `libcamera/build_ipa.sh`).
+- 1920×1080 RAW10 at 25 fps (max 26.7), works with `rpicam-*`. Sensor I2C address 0x30/0x32 follows the FPC cable, not the connector.
+- **Hardware sync works**: pin 18 of each FPC is the sensor's EFSYNC trigger input. Fit **R101/R102 (0 Ω)**, use the `sync-slave` overlay option on both cameras and run the 25 Hz GPIO13 trigger (`cam-sync-pwm.service`). Result: 8 µs median offset (p95 15 µs), no drift, vs. 0.8–1.7 ms free running. Exposure is capped at 29 ms at 25 Hz.
+- libcamera software sync (`--sync`) does not work with this sensor (the rebuilt IPA is unsigned and runs without network).
+
 ### IMU and Qwiic
 ```bash
 python3 firmware/sensors/i2c_check.py
